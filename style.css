@@ -1,0 +1,376 @@
+/* ====================================================== */
+/* --- RAÍZ Y VARIABLES DE DISEÑO --- */
+/* ====================================================== */
+:root {
+    --color-primario: #005A9C;
+    --color-primario-dark: #004a80;
+    --color-secundario: #f4f7f6;
+    --color-texto: #333333;
+    --color-texto-secundario: #6c757d;
+    --color-exito: #28a745;
+    --color-peligro: #dc3545;
+    --color-borde: #dee2e6;
+    --color-yape: #A940FF;
+    --color-plin: #00B2FF;
+    --sombra-suave: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* ====================================================== */
+/* --- ESTILOS GENERALES Y DE LA APP --- */
+/* ====================================================== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+                 Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    background-color: #e9ecef;
+    color: var(--color-texto);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.app-container {
+    max-width: 400px;
+    width: 100%;
+    height: 800px;
+    margin: auto;
+    border: 1px solid #ccc;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+.screen {
+    display: none; /* Oculta todas las pantallas */
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+.screen.active {
+    display: flex; /* Muestra solo la activa */
+}
+
+/* ====================================================== */
+/* --- CABECERA Y NAVEGACIÓN --- */
+/* ====================================================== */
+.header {
+    background-color: #FFFFFF;
+    color: var(--color-primario);
+    padding: 18px 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    position: relative;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--color-borde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.header .back-btn {
+    position: absolute;
+    left: 20px;
+    top: 17px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-primario);
+}
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-primario);
+    font-weight: 800;
+    font-size: 1.4rem;
+}
+.header-logo svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--color-primario);
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid var(--color-borde);
+    background-color: #fff;
+    flex-shrink: 0;
+}
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--color-texto-secundario);
+    cursor: pointer;
+    width: 25%;
+    padding: 5px 0;
+    transition: color 0.2s ease;
+}
+.nav-item:hover {
+    color: var(--color-primario);
+}
+.nav-item.active { 
+    color: var(--color-primario);
+    font-weight: 600;
+}
+.nav-item .icon {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+}
+
+/* ====================================================== */
+/* --- CONTENIDO Y PANTALLAS --- */
+/* ====================================================== */
+.content {
+    padding: 25px;
+    flex-grow: 1;
+    overflow-y: auto;
+    background-color: var(--color-secundario);
+}
+.content-login {
+    background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.login-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+.login-logo svg {
+    width: 60px;
+    height: 60px;
+    fill: var(--color-primario);
+}
+.login-logo h1 {
+    color: var(--color-primario);
+    font-weight: 800;
+    font-size: 2rem;
+    margin: 0;
+}
+
+/* ====================================================== */
+/* --- FORMULARIOS (Inputs, Botones) --- */
+/* ====================================================== */
+.button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 20px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 90, 156, 0.2);
+}
+.button:hover {
+    background-color: var(--color-primario-dark);
+    box-shadow: 0 6px 20px rgba(0, 90, 156, 0.3);
+    transform: translateY(-2px);
+}
+.button.button-danger {
+    background-color: var(--color-peligro);
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+}
+.button.button-danger:hover {
+    background-color: #c82333;
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+}
+.button:disabled, .button.disabled {
+    background-color: #aaa;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+.input-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-group input:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.15);
+}
+.input-group-display {
+    background-color: var(--color-secundario);
+    padding: 14px 15px;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--color-texto-secundario);
+}
+.form-link {
+    text-align: center;
+    display: block;
+    margin-top: 25px;
+    color: var(--color-primario);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.error-message {
+    color: #D93025;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    display: none; /* Oculto por defecto */
+}
+
+/* ====================================================== */
+/* --- TARJETAS (Cards) Y BÚSQUEDA --- */
+/* ====================================================== */
+.card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+.search-bar {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 25px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    margin-bottom: 25px;
+    box-shadow: var(--sombra-suave);
+}
+.search-bar:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+h2, h3 {
+    color: var(--color-texto);
+    font-weight: 700;
+}
+h2 { margin-top: 0; }
+h3 { margin-top: 30px; }
+
+.result-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.result-info { flex-grow: 1; }
+.result-info .nombre { font-size: 1.1rem; font-weight: 600; margin-bottom: 5px; }
+.result-info .stock { font-size: 0.9rem; color: var(--color-texto-secundario); }
+.result-price {
+    text-align: right;
+    margin-left: 10px;
+}
+.result-price .precio { font-size: 1.3rem; font-weight: 700; color: var(--color-primario); }
+.result-price .add-btn {
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s ease;
+    font-size: 0.9rem;
+}
+.result-price .add-btn.added {
+    background-color: var(--color-exito);
+    cursor: not-allowed;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5px;
+    border-bottom: 1px solid var(--color-secundario);
+    font-size: 1rem;
+}
+.list-item:last-child {
+    border-bottom: none;
+}
+
+/* ====================================================== */
+/* --- PANTALLA DE PAGO (Nuevos estilos Yape/Plin) --- */
+/* ====================================================== */
+.payment-option {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border: 2px solid var(--color-borde);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.payment-option.selected {
+    border-color: var(--color-primario);
+    background-color: #f0f6ff;
+    box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.15);
+}
+.payment-option:hover {
+    border-color: #a9c5df;
+}
+/* Estilos específicos para Yape y Plin */
+.payment-option.yape {
+    border-color: var(--color-yape);
+    background-color: #faf5ff;
+}
+.payment-option.yape.selected {
+    border-color: var(--color-yape);
+    background-color: #f3e9ff;
+    box-shadow: 0 0 0 3px #a940ff3b;
+}
+.payment-option.plin {
+    border-color: var(--color-plin);
+    background-color: #f0faff;
+}
+.payment-option.plin.selected {
+    border-color: var(--color-plin);
+    background-color: #e6f6ff;
+    box-shadow: 0 0 0 3px #00b3ff3d;
+}
+.payment-option .icon {
+    font-size: 1.5rem;
+    margin-right: 15px;
+}
